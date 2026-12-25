@@ -23,7 +23,7 @@ Explain the problem and include additional details to help maintainers reproduce
 
 ## Cloning the project & creating PR
 
-**1.** Fork the repository. Click on the [![Fork this repo](https://img.icons8.com/fluency/30/000000/code-fork.png)](https://github.com/krshoss/gardevoir/fork) symbol at the top right corner.
+**1.** Fork the repository. Use the [Fork button](https://github.com/ikrishg/reseter.css/fork) on the repository page.
 
 **2.** Clone the forked repository.
 
@@ -57,9 +57,13 @@ git checkout -b your-branch-name
 ```bash
 pnpm install
 pnpm run build
+npx playwright install   # once, to get the browsers
+pnpm test
 ```
 
 **6.** Make the necessary changes.
+
+If you change anything in `src/`, commit the rebuilt `dist/` too; CI fails when they differ. A change to rendered output needs a changelog entry that says what will look different, because sites load `@latest` from CDNs. Known rendering bugs are marked `test.fail()` in `test/reset.spec.js`; remove the marker with the fix.
 
 **7.** Stage your changes and commit.
 
@@ -87,9 +91,9 @@ This repository does **not** use semantic-release or other automated publish bot
 Maintainers cut releases manually:
 
 1. Update [CHANGELOG.md](CHANGELOG.md) and bump `version` in [package.json](package.json).
-2. Run `pnpm install` (if dependencies changed) and `pnpm run build`.
+2. Run `pnpm install` (if dependencies changed), `pnpm run build` and `pnpm test`. Update the version in `README.md` and `docs/_config.yml`.
 3. Commit the version/changelog/dist changes on `main`.
-4. Tag the release (for example `git tag v3.0.0`) and push the tag.
+4. Tag the release (for example `git tag v3.0.0`) and push only that tag. Re-creating an old tag runs the 2021 workflow stored in it.
 5. Publish to npm: `pnpm publish` (from a clean tree with `prepublishOnly` build).
 
 GitHub release notes can be copied from the CHANGELOG entry for that version.

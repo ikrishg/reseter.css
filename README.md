@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/reseter.css"><img src="https://img.shields.io/npm/v/reseter.css?style=flat-square" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/reseter.css"><img src="https://img.shields.io/npm/dt/reseter.css?style=flat-square" alt="npm downloads"></a>
-  <a href="https://github.com/ikrishg/reseter.css/stargazers"><img src="https://img.shields.io/github/stars/ikrishg/reseter.css?style=flat-square" alt="GitHub stars"></a>
+  <a href="https://github.com/ikrishg/reseter.css"><img src="https://img.shields.io/github/stars/ikrishg/reseter.css?style=flat-square" alt="GitHub stars"></a>
   <a href="https://github.com/ikrishg/reseter.css/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ikrishg/reseter.css?style=flat-square" alt="MIT license"></a>
 </p>
 
@@ -40,7 +40,17 @@ Load your CSS **after** reseter.css.
 
 **[https://ikrishg.github.io/reseter.css/](https://ikrishg.github.io/reseter.css/)**
 
-Topics include install/CDN, full vs mini, framework recipes, and a rule-by-rule reference.
+Rendering bugs known in the current release, with workarounds, are listed under
+[known issues](https://ikrishg.github.io/reseter.css/reference/#known-issues).
+
+## Size and browser support
+
+| Build | Minified | gzip | Brotli |
+| --- | --- | --- | --- |
+| Full (`dist/index.min.css`) | 3,244 B | 1,164 B | 951 B |
+| Mini (`dist/mini.min.css`) | 841 B | 364 B | 280 B |
+
+The rules are in `@layer reset`, so they need Chrome or Edge 99, Firefox 97, or Safari 15.4. Older browsers skip them.
 
 ## Exports
 
@@ -53,7 +63,10 @@ Topics include install/CDN, full vs mini, framework recipes, and a rule-by-rule 
 
 ```bash
 pnpm install
-pnpm build
+pnpm build                  # writes dist/
+pnpm test:package           # sizes, exports, docs in sync with source
+npx playwright install      # once, to get the browsers
+pnpm test:browsers          # computed styles in Chromium, Firefox and WebKit
 ```
 
 ## Community
@@ -61,10 +74,6 @@ pnpm build
 Sponsors:
 
 - [BrowserStack](https://www.browserstack.com/open-source) – This project is tested with BrowserStack
-
-Stargazers:
-
-[![GitHub Stars](https://img.shields.io/github/stars/ikrishg/reseter.css?style=for-the-badge&color=gold)](https://github.com/ikrishg/reseter.css/stargazers)
 
 [Issues](https://github.com/ikrishg/reseter.css/issues) · [Contributing](CONTRIBUTING.md)
 

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+No change to the CSS: `dist/` is identical to 3.0.1.
+
+- Add type declarations to every exported CSS path, so `import "reseter.css"` type-checks.
+- Test the built CSS in Chromium, Firefox and WebKit, and check sizes, exports and the rules quoted in the docs.
+- Document known rendering issues in 3.0.1, with workarounds.
+- Redesign the documentation site.
+- Remove `bundlewatch` and `brotli-size`; size limits are now a local test.
+
 ## 3.0.1 (2026-10-10)
 
 ### Performance
