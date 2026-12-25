@@ -59,6 +59,11 @@ for (const [name, css] of Object.entries(builds)) {
       expect(await style(page, "#a", "font-size")).toBe("32px");
       expect(await style(page, "#b", "font-size")).toBe("32px");
       expect(await style(page, "h2", "font-size")).toBe("24px");
+      // The universal rule clears these, so they come from the heading rules.
+      for (const [el, margin] of [["#a", 21.44], ["#b", 21.44], ["h2", 19.92]]) {
+        const actual = parseFloat(await style(page, el, "margin-block-start"));
+        expect(actual).toBeCloseTo(margin, 1);
+      }
     });
 
     test("keeps list markers, except on role=list", async ({ page }) => {
@@ -126,6 +131,11 @@ test.describe("full build", () => {
   test("hidden beats a class that sets display", async ({ page }) => {
     await render(page, builds.full, "<div class=x hidden>a</div>", ".x { display: flex }");
     await expect(page.locator(".x")).toBeHidden();
+  });
+
+  test("a closed dialog stays hidden when a type selector sets display", async ({ page }) => {
+    await render(page, builds.full, "<dialog>hi</dialog>", "dialog { display: flex }");
+    await expect(page.locator("dialog")).toBeHidden();
   });
 
   test("centres a modal dialog", async ({ page }) => {
