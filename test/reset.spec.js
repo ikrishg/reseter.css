@@ -188,7 +188,7 @@ const known = [
     title: "mini: hidden hides an image",
     css: builds.mini,
     body: `<img hidden src="${PIXEL}" width="50" height="50" alt="">`,
-    workaround: "[hidden] { display: none }",
+    workaround: "[hidden]:not([hidden='until-found' i]) { display: none }",
     check: async (page) => {
       expect(await style(page, "img", "display")).toBe("none");
     },

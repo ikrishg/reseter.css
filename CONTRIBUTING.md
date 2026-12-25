@@ -57,7 +57,7 @@ git checkout -b your-branch-name
 ```bash
 pnpm install
 pnpm run build
-npx playwright install   # once, to get the browsers
+npx playwright install   # once, to get the browsers (add --with-deps on Linux)
 pnpm test
 ```
 
@@ -90,8 +90,8 @@ This repository does **not** use semantic-release or other automated publish bot
 
 Maintainers cut releases manually:
 
-1. Update [CHANGELOG.md](CHANGELOG.md) and bump `version` in [package.json](package.json).
-2. Run `pnpm install` (if dependencies changed), `pnpm run build` and `pnpm test`. Update the version in `README.md` and `docs/_config.yml`.
+1. Update [CHANGELOG.md](CHANGELOG.md) and bump the version in [package.json](package.json), `README.md` and `docs/_config.yml`.
+2. Run `pnpm install` (if dependencies changed), `pnpm run build` and `pnpm test`.
 3. Commit the version/changelog/dist changes on `main`.
 4. Tag the release (for example `git tag v3.0.0`) and push only that tag. Re-creating an old tag runs the 2021 workflow stored in it.
 5. Publish to npm: `pnpm publish` (from a clean tree with `prepublishOnly` build).

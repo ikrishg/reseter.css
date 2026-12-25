@@ -79,21 +79,17 @@ const rulesOf = (css) =>
     ([rule]) => rule.replace(/\s+/g, " ").trim()
   );
 
-test("rules quoted in the reference match the source", () => {
+test("the reference quotes every rule in the source, and nothing else", () => {
   const dir = path.join(root, "src/components");
-  const source = new Set(
-    fs.readdirSync(dir).flatMap((file) => rulesOf(read(`src/components/${file}`)))
+  const source = fs
+    .readdirSync(dir)
+    .flatMap((file) => rulesOf(read(`src/components/${file}`)));
+  // Known issues, the last section, quotes workarounds rather than rules.
+  const [reference] = read("docs/reference/index.md").split('<section id="known-issues"');
+  const quoted = [...reference.matchAll(/```css\n([\s\S]*?)```/g)].flatMap((match) =>
+    rulesOf(match[1])
   );
-  const reference = read("docs/reference/index.md");
-  const start = reference.indexOf('id="known-issues"');
-  const blocks = [...reference.matchAll(/```css\n([\s\S]*?)```/g)]
-    // Known issues quotes workarounds, not rules from the source.
-    .filter((match) => start === -1 || match.index < start)
-    .map((match) => match[1]);
-  assert.ok(blocks.length > 20, "expected the reference to quote the rules");
-  for (const rule of blocks.flatMap(rulesOf)) {
-    assert.ok(source.has(rule), `not in src/components:\n${rule}`);
-  }
+  assert.deepEqual([...new Set(quoted)].sort(), [...new Set(source)].sort());
 });
 
 test("docs point at the current version", () => {

@@ -46,6 +46,7 @@ page_class: page-reference
 <li data-build="full"><a href="#table-color-and-indent">Table color and indent</a></li>
 <li data-build="full"><a href="#hide-closed-dialogs">Hide closed dialogs</a></li>
 <li data-build="full"><a href="#the-hidden-attribute">The hidden attribute</a></li>
+<li data-build="full"><a href="#other-rules">Other rules</a></li>
 <li data-build="mini"><a href="#frameless-iframes">Frameless iframes</a></li>
 <li data-build="mini"><a href="#collapsed-table-borders">Collapsed table borders</a></li>
 </ol>
@@ -158,6 +159,15 @@ User-agent heading margins use physical `margin-top` and `margin-bottom`, so the
   font-size: 0.67em;
   margin-block: 2.33em;
   margin-inline: 0;
+}
+```
+
+Mini only:
+
+```css
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: normal;
+  line-height: 1.5;
 }
 ```
 
@@ -514,6 +524,112 @@ The `hidden` attribute has to win against a class that sets `display`. The selec
 
 </section>
 
+<section id="other-rules" class="rule" data-build="full" markdown="1">
+
+## [Other rules](#other-rules){:.rule-link} <span class="tag tag--full">Full only</span>
+
+Forms: fields get `1px` of padding, a fieldset gets a `1px` border, and a legend wraps and inherits its color.
+
+```css
+:where(button) {
+  overflow: visible;
+  text-transform: none;
+}
+
+:where(input) {
+  overflow: visible;
+}
+
+:where(input, textarea) {
+  padding: 1px;
+}
+
+:where(fieldset) {
+  border: 1px solid currentColor;
+  margin-block: 0;
+  margin-inline: 2px;
+}
+
+:where(legend) {
+  color: inherit;
+  display: table;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+:where(progress) {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+:where(select) {
+  text-transform: none;
+}
+
+:where([type="color"]) {
+  background: inherit;
+}
+```
+
+Lists and text: lists get `1em` of block margin, nested lists get none, and bold stays relative to its parent.
+
+```css
+:where(dl, ol, ul) {
+  margin-block: 1em;
+  margin-inline: 0;
+}
+
+:where(ol ol, ol ul, ol dl, ul ol, ul ul, ul dl, dl ol, dl ul, dl dl) {
+  margin: 0;
+}
+
+:where(hr) {
+  box-sizing: content-box;
+  block-size: 0;
+  color: inherit;
+  overflow: visible;
+}
+
+:where(b, strong) {
+  font-weight: bolder;
+}
+```
+
+Media and interactive elements: mostly restatements of what current browsers already do.
+
+```css
+:where(audio) {
+  display: inline-block;
+}
+
+:where(audio):not([controls]) {
+  display: none;
+  block-size: 0;
+}
+
+:where(img) {
+  border: 0;
+}
+
+:where(svg):not(:root) {
+  overflow: hidden;
+}
+
+:where(details) {
+  display: block;
+}
+
+:where(summary) {
+  display: list-item;
+}
+
+:where(template) {
+  display: none;
+}
+```
+
+</section>
+
 <section id="frameless-iframes" class="rule" data-build="mini" markdown="1">
 
 ## [Frameless iframes](#frameless-iframes){:.rule-link} <span class="tag tag--mini">Mini only</span>
@@ -562,7 +678,7 @@ Each of these was reproduced in Chromium 161, Firefox 162 and WebKit 27.2 agains
 ### The hidden attribute on media
 {:.issue}
 
-<span class="tag tag--mini">Mini build</span> `hidden` has no effect on `img`, `video`, `canvas` or `picture`. Mini sets `display: block` on them and has no `[hidden]` rule. Workaround: add `[hidden] { display: none }`.
+<span class="tag tag--mini">Mini build</span> `hidden` has no effect on `img`, `video`, `canvas` or `picture`. Mini sets `display: block` on them and has no `[hidden]` rule. Workaround: add `[hidden]:not([hidden="until-found" i]) { display: none }`.
 
 ### Popovers and modal dialogs lose their centring
 {:.issue}

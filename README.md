@@ -65,7 +65,7 @@ The rules are in `@layer reset`, so they need Chrome or Edge 99, Firefox 97, or 
 pnpm install
 pnpm build                  # writes dist/
 pnpm test:package           # sizes, exports, docs in sync with source
-npx playwright install      # once, to get the browsers
+npx playwright install      # once, to get the browsers (add --with-deps on Linux)
 pnpm test:browsers          # computed styles in Chromium, Firefox and WebKit
 ```
 

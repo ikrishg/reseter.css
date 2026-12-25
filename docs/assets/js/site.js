@@ -10,15 +10,22 @@
     btn.type = "button";
     btn.textContent = "Copy";
     btn.setAttribute("aria-label", "Copy " + (cmd.querySelector(".cmd__label") || { textContent: "" }).textContent + " command");
+    var status = document.createElement("span");
+    status.className = "visually-hidden";
+    status.setAttribute("role", "status");
+    var report = function (message) {
+      btn.textContent = status.textContent = message;
+      setTimeout(function () { btn.textContent = "Copy"; status.textContent = ""; }, 1600);
+    };
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(code.textContent).then(function () {
-        btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        report("Copied");
       }, function () {
-        btn.textContent = "Copy failed";
+        report("Copy failed");
       });
     });
     cmd.appendChild(btn);
+    cmd.appendChild(status);
   });
 
   // Code blocks that scroll sideways need a tab stop so keyboards can scroll them.
@@ -35,7 +42,10 @@
   // Specimen view switch: all three panes, or one at a time.
   var spec = document.querySelector("[data-specimen]");
   if (spec) {
-    spec.setAttribute("data-view", "all");
+    // Browsers may restore an earlier choice on reload, so read it back.
+    var checked = spec.querySelector('input[name="spec"]:checked');
+    spec.setAttribute("data-view", checked ? checked.value : "all");
+    document.documentElement.classList.add("js");
     spec.querySelectorAll('input[name="spec"]').forEach(function (r) {
       r.addEventListener("change", function () {
         if (r.checked) spec.setAttribute("data-view", r.value);
@@ -70,6 +80,7 @@
       buttons.forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === mode));
       });
+      markScrollable();
       count.textContent = mode === "all" ? "" : "Showing " + shown + " of " + items.length + " rules.";
     };
     buttons.forEach(function (b) {

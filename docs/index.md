@@ -112,7 +112,7 @@ description: reseter.css gives every browser the same styling baseline, in a ful
   <div class="band__body">
     <ul class="links" role="list">
       <li><a href="{{ '/getting-started/' | relative_url }}">Get started</a><span>Install, import order, framework recipes, full versus mini.</span></li>
-      <li><a href="{{ '/reference/' | relative_url }}">Reference</a><span>All 29 rules, the build that ships each, and known issues in {{ site.reseter_version }}.</span></li>
+      <li><a href="{{ '/reference/' | relative_url }}">Reference</a><span>Every rule, the build that ships it, and known issues in {{ site.reseter_version }}.</span></li>
       <li><a href="{{ '/awesome/' | relative_url }}">In the wild</a><span>Sites that use it, and articles and lists that mention it.</span></li>
       <li><a href="{{ site.changelog }}">Changelog</a><span>What changed in each release.</span></li>
       <li><a href="{{ site.npm }}">npm package</a><span>Published versions and downloads.</span></li>

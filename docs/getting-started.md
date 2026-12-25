@@ -340,6 +340,7 @@ Load one build, not both. The full build is 3,244 bytes minified (951 with Brotl
 | [Table color and indent]({{ '/reference/' | relative_url }}#table-color-and-indent) | Yes | No |
 | [Hide closed dialogs]({{ '/reference/' | relative_url }}#hide-closed-dialogs) | Yes | No |
 | [The hidden attribute]({{ '/reference/' | relative_url }}#the-hidden-attribute) | Yes | No |
+| [Other rules]({{ '/reference/' | relative_url }}#other-rules) | Yes | No |
 | [Frameless iframes]({{ '/reference/' | relative_url }}#frameless-iframes) | No | Yes |
 | [Collapsed table borders]({{ '/reference/' | relative_url }}#collapsed-table-borders) | No | Yes |
 
