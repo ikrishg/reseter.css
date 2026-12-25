@@ -14,6 +14,10 @@
   border: 1px solid currentColor;
 }
 
+:where(input, textarea) {
+  padding: 1px;
+}
+
 :where(button, [type="button"], [type="reset"], [type="submit"]) {
   padding: 1px 6px;
 }
@@ -32,10 +36,6 @@
 
 :where(input) {
   overflow: visible;
-}
-
-:where(input, textarea) {
-  padding: 1px;
 }
 
 :where(fieldset) {
@@ -72,5 +72,5 @@
 
 ::placeholder {
   color: inherit;
-  opacity: 0.5;
+  opacity: 0.6;
 }

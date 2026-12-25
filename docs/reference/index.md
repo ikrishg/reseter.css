@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Reference
-seo_title: reseter.css rule reference and known issues
+seo_title: reseter.css rule reference and 3.0.1 bug fixes
 breadcrumb: Reference
-description: Every rule in reseter.css __RESETER_VERSION__, what it fixes, which build ships it, and the known issues.
+description: Every rule in reseter.css __RESETER_VERSION__, what it fixes, which build ships it, and what changed since 3.0.1.
 permalink: /reference/
 page_class: page-reference
 ---
@@ -43,14 +43,15 @@ page_class: page-reference
 <li data-build="both"><a href="#responsive-media">Responsive media</a></li>
 <li data-build="full"><a href="#icon-fill-from-current-color">Icon fill from current color</a></li>
 <li data-build="full"><a href="#open-dialog-layout">Open dialog layout</a></li>
+<li data-build="both"><a href="#centered-dialogs-and-popovers">Centered dialogs and popovers</a></li>
 <li data-build="full"><a href="#table-color-and-indent">Table color and indent</a></li>
 <li data-build="full"><a href="#hide-closed-dialogs">Hide closed dialogs</a></li>
-<li data-build="full"><a href="#the-hidden-attribute">The hidden attribute</a></li>
+<li data-build="both"><a href="#the-hidden-attribute">The hidden attribute</a></li>
 <li data-build="full"><a href="#other-rules">Other rules</a></li>
 <li data-build="mini"><a href="#frameless-iframes">Frameless iframes</a></li>
 <li data-build="mini"><a href="#collapsed-table-borders">Collapsed table borders</a></li>
 </ol>
-<p><a href="#known-issues">Known issues in 3.0.1</a></p>
+<p><a href="#known-issues">Fixed in 3.1.0</a></p>
 </nav>
 <div class="ref-body" markdown="1">
 
@@ -337,7 +338,7 @@ Browsers give text fields different default borders. Text-like inputs and textar
 
 ## [Button padding](#button-padding){:.rule-link} <span class="tag tag--full">Full only</span>
 
-Zero padding makes native buttons too small to hit comfortably. `button` and the button-like input types are given `1px 6px` of padding back. In practice this holds for `<button>` only: a later `input, textarea` rule sets `padding: 1px` and wins for `<input type="submit|button|reset">` (see [known issues](#known-issues)). Full build only.
+Zero padding makes native buttons too small to hit comfortably. `button` and the button-like input types are given `1px 6px` of padding back. The rule comes after the `1px` padding for fields, so it also applies to `<input type="submit|button|reset">`. Full build only.
 
 ```css
 :where(button, [type="button"], [type="reset"], [type="submit"]) {
@@ -384,12 +385,12 @@ The default resize handle lets a textarea grow sideways and overflow the layout.
 
 ## [Placeholder contrast](#placeholder-contrast){:.rule-link} <span class="tag tag--full">Full only</span>
 
-Browsers paint placeholder text in a fixed gray that can vanish on a dark field. This rule makes it inherit the field color at `opacity: 0.5`, so it follows light and dark themes and still reads as a hint. It does not meet WCAG AA, though: black on white comes out near 3.95:1 against the 4.5:1 minimum (see [known issues](#known-issues)). The selector is `::placeholder` itself, so `:where()` does not lower its specificity. Full build only.
+Browsers paint placeholder text in a fixed gray that can vanish on a dark field. This rule makes it inherit the field color at `opacity: 0.6`, so it follows light and dark themes and still reads as a hint. Black on white comes out near 5.7:1, above the 4.5:1 WCAG AA minimum. A lighter text color gives less, so check your own. The selector is `::placeholder` itself, so `:where()` does not lower its specificity. Full build only.
 
 ```css
 ::placeholder {
   color: inherit;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 ```
 
@@ -461,7 +462,7 @@ An inline SVG ignores the text color when it has no fill. SVGs without a `fill` 
 
 ## [Open dialog layout](#open-dialog-layout){:.rule-link} <span class="tag tag--full">Full only</span>
 
-An open `dialog` is sized and colored differently across engines. This rule centers it horizontally (the browser also centers a modal dialog vertically), paints it with `Canvas` and `CanvasText`, and fits the box to its content. A closed dialog is hidden by the unlayered rule below. Full build only.
+An open `dialog` is sized and colored differently across engines. This rule paints it with `Canvas` and `CanvasText`, and fits the box to its content. A closed dialog is hidden by the unlayered rule below. Full build only.
 
 ```css
 :where(dialog) {
@@ -472,8 +473,21 @@ An open `dialog` is sized and colored differently across engines. This rule cent
   block-size: fit-content;
   inline-size: fit-content;
   inset-inline: 0;
-  margin: auto;
   padding: 1em;
+}
+```
+
+</section>
+
+<section id="centered-dialogs-and-popovers" class="rule" data-build="both" markdown="1">
+
+## [Centered dialogs and popovers](#centered-dialogs-and-popovers){:.rule-link} <span class="tag tag--both">Full and mini</span>
+
+Browsers center modal dialogs and popovers with `margin: auto`, which the universal rule sets to zero. This puts it back. Ships in the full build and in mini.
+
+```css
+:where(dialog, [popover]) {
+  margin: auto;
 }
 ```
 
@@ -500,21 +514,21 @@ A table can inherit a text indent from an ancestor, and its border color may sta
 
 ## [Hide closed dialogs](#hide-closed-dialogs){:.rule-link} <span class="tag tag--full">Full only</span>
 
-A `dialog` without the `open` attribute has to stay off screen. This rule sets `display: none` on that state. It lives outside `@layer reset`, so an unlayered author style is what overrides it, and a rule inside the reset layer cannot reveal a closed dialog. Full build only.
+A `dialog` that is not open has to stay off screen. This rule sets `display: none` on that state. A dialog shown as a popover never gets the `open` attribute, so `:popover-open` is excluded too; it sits inside `:where()` so browsers without it still apply the rule. It lives outside `@layer reset`, so an unlayered author style is what overrides it, and a rule inside the reset layer cannot reveal a closed dialog. Full build only.
 
 ```css
-:where(dialog):not([open]) {
+:where(dialog):not([open]):not(:where(:popover-open)) {
   display: none;
 }
 ```
 
 </section>
 
-<section id="the-hidden-attribute" class="rule" data-build="full" markdown="1">
+<section id="the-hidden-attribute" class="rule" data-build="both" markdown="1">
 
-## [The hidden attribute](#the-hidden-attribute){:.rule-link} <span class="tag tag--full">Full only</span>
+## [The hidden attribute](#the-hidden-attribute){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
-The `hidden` attribute has to win against a class that sets `display`. The selector is written without `:where()`, so its specificity is (0, 2, 0). `hidden="until-found"` is left alone so find-in-page can reveal it. This rule is also outside `@layer reset`. Full build only.
+The `hidden` attribute has to win against a class that sets `display`. The selector is written without `:where()`, so its specificity is (0, 2, 0). `hidden="until-found"` is left alone so find-in-page can reveal it. In the full build this rule is outside `@layer reset`. In mini it is inside the layer, so it hides media again while any unlayered style of yours still wins.
 
 ```css
 [hidden]:not([hidden="until-found" i]) {
@@ -661,9 +675,9 @@ Separate table borders leave a gap between cells. Mini collapses the borders and
 
 <section id="known-issues" class="issues" markdown="1">
 
-## Known issues in 3.0.1
+## Fixed in 3.1.0
 
-Each of these was reproduced in Chromium 161, Firefox 162 and WebKit 27.2 against version 3.0.1. The fixes go in your own stylesheet, after the reset.
+Each of these was reproduced in Chromium 161, Firefox 162 and WebKit 27.2 against version 3.0.1, and is fixed in 3.1.0. If you stay on 3.0.1, put the workaround in your own stylesheet, after the reset.
 
 ### Popover dialogs stay hidden
 {:.issue}
