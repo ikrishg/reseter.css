@@ -1,5 +1,6 @@
 source "https://rubygems.org"
 
-# GitHub Pages' legacy builder runs Jekyll 3.10.0 with this gem's pinned plugins.
-gem "github-pages", group: :jekyll_plugins
+# For local previews only; GitHub Pages ignores this file. Version 232 is what
+# Pages runs (Jekyll 3.10.0). Use Ruby 3.3, as Pages does.
+gem "github-pages", "~> 232", group: :jekyll_plugins
 gem "webrick", "~> 1.8"

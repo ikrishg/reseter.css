@@ -65,7 +65,7 @@ description: reseter.css gives every browser the same styling baseline, in a ful
       <li>The full build also hides closed dialogs and respects the <code>hidden</code> attribute.</li>
       <li>The mini build keeps box sizing, headings, lists and media, and adds table border collapsing and frameless iframes. It has no rules for forms, links or dialogs, though the universal rule still strips their margin and padding.</li>
     </ul>
-    <p>Every rule, with its source: <a href="{{ '/reference/' | relative_url }}">the reference</a>. Rules sit in <code>@layer reset</code> and use <code>:where()</code>, so your own selectors win.</p>
+    <p>Every rule, with its source: <a href="{{ '/reference/' | relative_url }}">the reference</a>. Rules sit in <code>@layer reset</code> and use <code>:where()</code>, so your own selectors win. Two rules in the full build are deliberately stronger: the ones that hide closed dialogs and <code>hidden</code> elements.</p>
   </div>
 </section>
 

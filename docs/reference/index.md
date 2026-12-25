@@ -92,7 +92,7 @@ Body text inherits line height and font from the root, and those defaults differ
 
 ## [No mobile text inflation](#no-mobile-text-inflation){:.rule-link} <span class="tag tag--full">Full only</span>
 
-Mobile browsers enlarge text they consider too small, which changes a layout that set its own type size. `text-size-adjust: none`, with the WebKit and Firefox prefixes, keeps the font size you wrote. Full build only.
+Mobile browsers enlarge text they consider too small, which changes a layout that set its own type size. `text-size-adjust: none` keeps the font size you wrote. The source also has the WebKit and Firefox prefixes; the build drops the Firefox one, which current versions do not need. Full build only.
 
 ```css
 :where(html) {
@@ -181,7 +181,7 @@ A long heading can wrap so the last line holds one short word. `text-wrap: balan
 
 ## [Paragraph spacing](#paragraph-spacing){:.rule-link} <span class="tag tag--full">Full only</span>
 
-The universal spacing reset removes the gap between paragraphs. Adjacent paragraphs (`p + p`) get `1rem` of block-start margin, so body copy still separates, and a paragraph after a heading stays tight to that heading. Full build only.
+The universal spacing reset removes the gap between paragraphs. Adjacent paragraphs (`p + p`) get `1rem` of block-start margin, so body copy still separates. Full build only.
 
 ```css
 :where(p + p) {
@@ -451,7 +451,7 @@ An inline SVG ignores the text color when it has no fill. SVGs without a `fill` 
 
 ## [Open dialog layout](#open-dialog-layout){:.rule-link} <span class="tag tag--full">Full only</span>
 
-An open `dialog` is sized and colored differently across engines. This rule centers it, paints it with `Canvas` and `CanvasText`, and fits the box to its content. A closed dialog is hidden by the unlayered rule below. Full build only.
+An open `dialog` is sized and colored differently across engines. This rule centers it horizontally (the browser also centers a modal dialog vertically), paints it with `Canvas` and `CanvasText`, and fits the box to its content. A closed dialog is hidden by the unlayered rule below. Full build only.
 
 ```css
 :where(dialog) {
