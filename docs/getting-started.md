@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Get started
-description: Install reseter.css __RESETER_VERSION__ and load it before your own styles.
+seo_title: Get started with reseter.css
+breadcrumb: Get started
+description: Install reseter.css __RESETER_VERSION__ from npm or a CDN, load it before your own styles, and pick the full or mini build. Recipes for React, Vue, Next.js, Astro and more.
 permalink: /getting-started/
 ---
 ## Install
@@ -305,40 +307,40 @@ const GlobalStyle = createGlobalStyle`
 
 Choose **full** when the page uses native forms, links, dialogs, or the reset’s typography defaults. Choose **mini** when a UI library already styles controls and you only need the shared layout base: border-box, heading scale, lists, and responsive media.
 
-Load one build, not both.
+Load one build, not both. The full build is 3,244 bytes minified (951 with Brotli); mini is 841 (280 with Brotli). [Sizes and how they were measured]({{ '/' | relative_url }}#sizes).
 
 <div class="table-scroll" markdown="1">
 
 | Reference rule | Full | Mini |
 | --- | :---: | :---: |
-| [Universal border-box and zero spacing]({{ '/reference/' | relative_url }}#universal-border-box-and-zero-spacing) | ✅ | ✅ |
-| [Root line height and system font]({{ '/reference/' | relative_url }}#root-line-height-and-system-font) | ✅ | ❌ |
-| [No mobile text inflation]({{ '/reference/' | relative_url }}#no-mobile-text-inflation) | ✅ | ❌ |
-| [Block-level main]({{ '/reference/' | relative_url }}#block-level-main) | ✅ | ❌ |
-| [Heading sizes and logical margins]({{ '/reference/' | relative_url }}#heading-sizes-and-logical-margins) | ✅ | ✅ |
-| [Balanced heading wraps]({{ '/reference/' | relative_url }}#balanced-heading-wraps) | ✅ | ✅ |
-| [Paragraph spacing]({{ '/reference/' | relative_url }}#paragraph-spacing) | ✅ | ❌ |
-| [Anchor scroll offset]({{ '/reference/' | relative_url }}#anchor-scroll-offset) | ✅ | ❌ |
-| [Transparent link backgrounds]({{ '/reference/' | relative_url }}#transparent-link-backgrounds) | ✅ | ❌ |
-| [Skip-ink on default links]({{ '/reference/' | relative_url }}#skip-ink-on-default-links) | ✅ | ❌ |
-| [Dotted abbreviation underlines]({{ '/reference/' | relative_url }}#dotted-abbreviation-underlines) | ✅ | ❌ |
-| [Monospace sizing]({{ '/reference/' | relative_url }}#monospace-sizing) | ✅ | ❌ |
-| [Subscript and superscript offsets]({{ '/reference/' | relative_url }}#subscript-and-superscript-offsets) | ✅ | ❌ |
-| [Inherited control typography]({{ '/reference/' | relative_url }}#inherited-control-typography) | ✅ | ❌ |
-| [Borders on text fields]({{ '/reference/' | relative_url }}#borders-on-text-fields) | ✅ | ❌ |
-| [Button padding]({{ '/reference/' | relative_url }}#button-padding) | ✅ | ❌ |
-| [Pointer cursor on enabled buttons]({{ '/reference/' | relative_url }}#pointer-cursor-on-enabled-buttons) | ✅ | ❌ |
-| [Vertical textarea resize]({{ '/reference/' | relative_url }}#vertical-textarea-resize) | ✅ | ❌ |
-| [Placeholder contrast]({{ '/reference/' | relative_url }}#placeholder-contrast) | ✅ | ❌ |
-| [List indentation]({{ '/reference/' | relative_url }}#list-indentation) | ✅ | ✅ |
-| [Unstyled semantic lists]({{ '/reference/' | relative_url }}#unstyled-semantic-lists) | ✅ | ✅ |
-| [Responsive media]({{ '/reference/' | relative_url }}#responsive-media) | ✅ | ✅ |
-| [Icon fill from current color]({{ '/reference/' | relative_url }}#icon-fill-from-current-color) | ✅ | ❌ |
-| [Open dialog layout]({{ '/reference/' | relative_url }}#open-dialog-layout) | ✅ | ❌ |
-| [Table color and indent]({{ '/reference/' | relative_url }}#table-color-and-indent) | ✅ | ❌ |
-| [Hide closed dialogs]({{ '/reference/' | relative_url }}#hide-closed-dialogs) | ✅ | ❌ |
-| [The hidden attribute]({{ '/reference/' | relative_url }}#the-hidden-attribute) | ✅ | ❌ |
-| [Frameless iframes]({{ '/reference/' | relative_url }}#frameless-iframes) | ❌ | ✅ |
-| [Collapsed table borders]({{ '/reference/' | relative_url }}#collapsed-table-borders) | ❌ | ✅ |
+| [Universal border-box and zero spacing]({{ '/reference/' | relative_url }}#universal-border-box-and-zero-spacing) | Yes | Yes |
+| [Root line height and system font]({{ '/reference/' | relative_url }}#root-line-height-and-system-font) | Yes | No |
+| [No mobile text inflation]({{ '/reference/' | relative_url }}#no-mobile-text-inflation) | Yes | No |
+| [Block-level main]({{ '/reference/' | relative_url }}#block-level-main) | Yes | No |
+| [Heading sizes and logical margins]({{ '/reference/' | relative_url }}#heading-sizes-and-logical-margins) | Yes | Yes |
+| [Balanced heading wraps]({{ '/reference/' | relative_url }}#balanced-heading-wraps) | Yes | Yes |
+| [Paragraph spacing]({{ '/reference/' | relative_url }}#paragraph-spacing) | Yes | No |
+| [Anchor scroll offset]({{ '/reference/' | relative_url }}#anchor-scroll-offset) | Yes | No |
+| [Transparent link backgrounds]({{ '/reference/' | relative_url }}#transparent-link-backgrounds) | Yes | No |
+| [Skip-ink on default links]({{ '/reference/' | relative_url }}#skip-ink-on-default-links) | Yes | No |
+| [Dotted abbreviation underlines]({{ '/reference/' | relative_url }}#dotted-abbreviation-underlines) | Yes | No |
+| [Monospace sizing]({{ '/reference/' | relative_url }}#monospace-sizing) | Yes | No |
+| [Subscript and superscript offsets]({{ '/reference/' | relative_url }}#subscript-and-superscript-offsets) | Yes | No |
+| [Inherited control typography]({{ '/reference/' | relative_url }}#inherited-control-typography) | Yes | No |
+| [Borders on text fields]({{ '/reference/' | relative_url }}#borders-on-text-fields) | Yes | No |
+| [Button padding]({{ '/reference/' | relative_url }}#button-padding) | Yes | No |
+| [Pointer cursor on enabled buttons]({{ '/reference/' | relative_url }}#pointer-cursor-on-enabled-buttons) | Yes | No |
+| [Vertical textarea resize]({{ '/reference/' | relative_url }}#vertical-textarea-resize) | Yes | No |
+| [Placeholder contrast]({{ '/reference/' | relative_url }}#placeholder-contrast) | Yes | No |
+| [List indentation]({{ '/reference/' | relative_url }}#list-indentation) | Yes | Yes |
+| [Unstyled semantic lists]({{ '/reference/' | relative_url }}#unstyled-semantic-lists) | Yes | Yes |
+| [Responsive media]({{ '/reference/' | relative_url }}#responsive-media) | Yes | Yes |
+| [Icon fill from current color]({{ '/reference/' | relative_url }}#icon-fill-from-current-color) | Yes | No |
+| [Open dialog layout]({{ '/reference/' | relative_url }}#open-dialog-layout) | Yes | No |
+| [Table color and indent]({{ '/reference/' | relative_url }}#table-color-and-indent) | Yes | No |
+| [Hide closed dialogs]({{ '/reference/' | relative_url }}#hide-closed-dialogs) | Yes | No |
+| [The hidden attribute]({{ '/reference/' | relative_url }}#the-hidden-attribute) | Yes | No |
+| [Frameless iframes]({{ '/reference/' | relative_url }}#frameless-iframes) | No | Yes |
+| [Collapsed table borders]({{ '/reference/' | relative_url }}#collapsed-table-borders) | No | Yes |
 
 </div>

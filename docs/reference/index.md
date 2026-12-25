@@ -1,47 +1,63 @@
 ---
 layout: default
-title: Reseter.css reference
+title: Reference
+seo_title: reseter.css rule reference and known issues
+breadcrumb: Reference
+description: Every rule in reseter.css __RESETER_VERSION__, what it fixes, which build ships it, and the known issues.
 permalink: /reference/
+page_class: page-reference
 ---
-<details class="toc" open markdown="1">
-<summary>Contents</summary>
-
+<div class="ref-layout" markdown="0">
+<nav class="ref-toc" aria-label="Rules on this page">
+<p class="ref-toc__title">Rules</p>
+<div class="ref-filter" data-ref-filter hidden>
+<span id="filter-label">Show</span>
+<div role="group" aria-labelledby="filter-label">
+<button type="button" aria-pressed="true" data-filter="all">All</button>
+<button type="button" aria-pressed="false" data-filter="full">Full build</button>
+<button type="button" aria-pressed="false" data-filter="mini">Mini build</button>
+</div>
+</div>
 <ol>
-    <li><a href="#universal-border-box-and-zero-spacing">Universal border-box and zero spacing</a></li>
-    <li><a href="#root-line-height-and-system-font">Root line height and system font</a></li>
-    <li><a href="#no-mobile-text-inflation">No mobile text inflation</a></li>
-    <li><a href="#block-level-main">Block-level main</a></li>
-    <li><a href="#heading-sizes-and-logical-margins">Heading sizes and logical margins</a></li>
-    <li><a href="#balanced-heading-wraps">Balanced heading wraps</a></li>
-    <li><a href="#paragraph-spacing">Paragraph spacing</a></li>
-    <li><a href="#anchor-scroll-offset">Anchor scroll offset</a></li>
-    <li><a href="#transparent-link-backgrounds">Transparent link backgrounds</a></li>
-    <li><a href="#skip-ink-on-default-links">Skip-ink on default links</a></li>
-    <li><a href="#dotted-abbreviation-underlines">Dotted abbreviation underlines</a></li>
-    <li><a href="#monospace-sizing">Monospace sizing</a></li>
-    <li><a href="#subscript-and-superscript-offsets">Subscript and superscript offsets</a></li>
-    <li><a href="#inherited-control-typography">Inherited control typography</a></li>
-    <li><a href="#borders-on-text-fields">Borders on text fields</a></li>
-    <li><a href="#button-padding">Button padding</a></li>
-    <li><a href="#pointer-cursor-on-enabled-buttons">Pointer cursor on enabled buttons</a></li>
-    <li><a href="#vertical-textarea-resize">Vertical textarea resize</a></li>
-    <li><a href="#placeholder-contrast">Placeholder contrast</a></li>
-    <li><a href="#list-indentation">List indentation</a></li>
-    <li><a href="#unstyled-semantic-lists">Unstyled semantic lists</a></li>
-    <li><a href="#responsive-media">Responsive media</a></li>
-    <li><a href="#icon-fill-from-current-color">Icon fill from current color</a></li>
-    <li><a href="#open-dialog-layout">Open dialog layout</a></li>
-    <li><a href="#table-color-and-indent">Table color and indent</a></li>
-    <li><a href="#hide-closed-dialogs">Hide closed dialogs</a></li>
-    <li><a href="#the-hidden-attribute">The hidden attribute</a></li>
-    <li><a href="#frameless-iframes">Frameless iframes</a></li>
-    <li><a href="#collapsed-table-borders">Collapsed table borders</a></li>
-  </ol>
+<li data-build="both"><a href="#universal-border-box-and-zero-spacing">Universal border-box and zero spacing</a></li>
+<li data-build="full"><a href="#root-line-height-and-system-font">Root line height and system font</a></li>
+<li data-build="full"><a href="#no-mobile-text-inflation">No mobile text inflation</a></li>
+<li data-build="full"><a href="#block-level-main">Block-level main</a></li>
+<li data-build="both"><a href="#heading-sizes-and-logical-margins">Heading sizes and logical margins</a></li>
+<li data-build="both"><a href="#balanced-heading-wraps">Balanced heading wraps</a></li>
+<li data-build="full"><a href="#paragraph-spacing">Paragraph spacing</a></li>
+<li data-build="full"><a href="#anchor-scroll-offset">Anchor scroll offset</a></li>
+<li data-build="full"><a href="#transparent-link-backgrounds">Transparent link backgrounds</a></li>
+<li data-build="full"><a href="#skip-ink-on-default-links">Skip-ink on default links</a></li>
+<li data-build="full"><a href="#dotted-abbreviation-underlines">Dotted abbreviation underlines</a></li>
+<li data-build="full"><a href="#monospace-sizing">Monospace sizing</a></li>
+<li data-build="full"><a href="#subscript-and-superscript-offsets">Subscript and superscript offsets</a></li>
+<li data-build="full"><a href="#inherited-control-typography">Inherited control typography</a></li>
+<li data-build="full"><a href="#borders-on-text-fields">Borders on text fields</a></li>
+<li data-build="full"><a href="#button-padding">Button padding</a></li>
+<li data-build="full"><a href="#pointer-cursor-on-enabled-buttons">Pointer cursor on enabled buttons</a></li>
+<li data-build="full"><a href="#vertical-textarea-resize">Vertical textarea resize</a></li>
+<li data-build="full"><a href="#placeholder-contrast">Placeholder contrast</a></li>
+<li data-build="both"><a href="#list-indentation">List indentation</a></li>
+<li data-build="both"><a href="#unstyled-semantic-lists">Unstyled semantic lists</a></li>
+<li data-build="both"><a href="#responsive-media">Responsive media</a></li>
+<li data-build="full"><a href="#icon-fill-from-current-color">Icon fill from current color</a></li>
+<li data-build="full"><a href="#open-dialog-layout">Open dialog layout</a></li>
+<li data-build="full"><a href="#table-color-and-indent">Table color and indent</a></li>
+<li data-build="full"><a href="#hide-closed-dialogs">Hide closed dialogs</a></li>
+<li data-build="full"><a href="#the-hidden-attribute">The hidden attribute</a></li>
+<li data-build="mini"><a href="#frameless-iframes">Frameless iframes</a></li>
+<li data-build="mini"><a href="#collapsed-table-borders">Collapsed table borders</a></li>
+</ol>
+<p><a href="#known-issues">Known issues in 3.0.1</a></p>
+</nav>
+<div class="ref-body" markdown="1">
 
-</details>
+Each rule below is shown exactly as it appears in the source files under `src/components/`. The build tag says where it ships: **full** is `reseter.css`, **mini** is `reseter.css/mini`. Both put their rules in `@layer reset`, except the two unlayered rules noted below. Rules are written with `:where()` so your own selectors win without a specificity fight.
 
-<details id="universal-border-box-and-zero-spacing" class="rule" markdown="1">
-<summary>Universal border-box and zero spacing</summary>
+<section id="universal-border-box-and-zero-spacing" class="rule" data-build="both" markdown="1">
+
+## [Universal border-box and zero spacing](#universal-border-box-and-zero-spacing){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 User agents size boxes from the content edge, and they add margin and padding that differ by element and browser. This rule switches every element, and both pseudos, to `border-box`, so width and height include padding and border, and it clears that spacing so layout starts from the same empty box. Ships in the full build and in mini.
 
@@ -55,10 +71,11 @@ User agents size boxes from the content edge, and they add margin and padding th
 }
 ```
 
-</details>
+</section>
 
-<details id="root-line-height-and-system-font" class="rule" markdown="1">
-<summary>Root line height and system font</summary>
+<section id="root-line-height-and-system-font" class="rule" data-build="full" markdown="1">
+
+## [Root line height and system font](#root-line-height-and-system-font){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Body text inherits line height and font from the root, and those defaults differ between engines. The root sets a 1.5 line height and a system UI stack, including color emoji fonts, so unread text matches the platform. Full build only.
 
@@ -69,10 +86,11 @@ Body text inherits line height and font from the root, and those defaults differ
 }
 ```
 
-</details>
+</section>
 
-<details id="no-mobile-text-inflation" class="rule" markdown="1">
-<summary>No mobile text inflation</summary>
+<section id="no-mobile-text-inflation" class="rule" data-build="full" markdown="1">
+
+## [No mobile text inflation](#no-mobile-text-inflation){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Mobile browsers enlarge text they consider too small, which changes a layout that set its own type size. `text-size-adjust: none`, with the WebKit and Firefox prefixes, keeps the font size you wrote. Full build only.
 
@@ -84,10 +102,11 @@ Mobile browsers enlarge text they consider too small, which changes a layout tha
 }
 ```
 
-</details>
+</section>
 
-<details id="block-level-main" class="rule" markdown="1">
-<summary>Block-level main</summary>
+<section id="block-level-main" class="rule" data-build="full" markdown="1">
+
+## [Block-level main](#block-level-main){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Older browsers left `main` as inline, so it sat in the line and its margins did not behave like a section. `display: block` makes it a normal block container. Full build only.
 
@@ -97,10 +116,11 @@ Older browsers left `main` as inline, so it sat in the line and its margins did 
 }
 ```
 
-</details>
+</section>
 
-<details id="heading-sizes-and-logical-margins" class="rule" markdown="1">
-<summary>Heading sizes and logical margins</summary>
+<section id="heading-sizes-and-logical-margins" class="rule" data-build="both" markdown="1">
+
+## [Heading sizes and logical margins](#heading-sizes-and-logical-margins){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 User-agent heading margins use physical `margin-top` and `margin-bottom`, so the rhythm breaks in a vertical writing mode. These rules restore the classic size ladder with logical `margin-block` and zero inline margin. Mini ships this same ladder, and also sets `font-weight: normal` and `line-height: 1.5` on `h1`–`h6`.
 
@@ -141,10 +161,11 @@ User-agent heading margins use physical `margin-top` and `margin-bottom`, so the
 }
 ```
 
-</details>
+</section>
 
-<details id="balanced-heading-wraps" class="rule" markdown="1">
-<summary>Balanced heading wraps</summary>
+<section id="balanced-heading-wraps" class="rule" data-build="both" markdown="1">
+
+## [Balanced heading wraps](#balanced-heading-wraps){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 A long heading can wrap so the last line holds one short word. `text-wrap: balance` on `h1`–`h4` evens the line lengths. Ships in the full build and in mini.
 
@@ -154,10 +175,11 @@ A long heading can wrap so the last line holds one short word. `text-wrap: balan
 }
 ```
 
-</details>
+</section>
 
-<details id="paragraph-spacing" class="rule" markdown="1">
-<summary>Paragraph spacing</summary>
+<section id="paragraph-spacing" class="rule" data-build="full" markdown="1">
+
+## [Paragraph spacing](#paragraph-spacing){:.rule-link} <span class="tag tag--full">Full only</span>
 
 The universal spacing reset removes the gap between paragraphs. Adjacent paragraphs (`p + p`) get `1rem` of block-start margin, so body copy still separates, and a paragraph after a heading stays tight to that heading. Full build only.
 
@@ -167,10 +189,11 @@ The universal spacing reset removes the gap between paragraphs. Adjacent paragra
 }
 ```
 
-</details>
+</section>
 
-<details id="anchor-scroll-offset" class="rule" markdown="1">
-<summary>Anchor scroll offset</summary>
+<section id="anchor-scroll-offset" class="rule" data-build="full" markdown="1">
+
+## [Anchor scroll offset](#anchor-scroll-offset){:.rule-link} <span class="tag tag--full">Full only</span>
 
 A fragment link scrolls the `:target` flush with the top of the viewport, where a sticky header covers it. `scroll-margin-block: 5ex` leaves room above the target. Full build only.
 
@@ -180,10 +203,11 @@ A fragment link scrolls the `:target` flush with the top of the viewport, where 
 }
 ```
 
-</details>
+</section>
 
-<details id="transparent-link-backgrounds" class="rule" markdown="1">
-<summary>Transparent link backgrounds</summary>
+<section id="transparent-link-backgrounds" class="rule" data-build="full" markdown="1">
+
+## [Transparent link backgrounds](#transparent-link-backgrounds){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Some engines paint a background behind links. Clearing `background-color` keeps the link text on the page background. Full build only.
 
@@ -193,10 +217,11 @@ Some engines paint a background behind links. Clearing `background-color` keeps 
 }
 ```
 
-</details>
+</section>
 
-<details id="skip-ink-on-default-links" class="rule" markdown="1">
-<summary>Skip-ink on default links</summary>
+<section id="skip-ink-on-default-links" class="rule" data-build="full" markdown="1">
+
+## [Skip-ink on default links](#skip-ink-on-default-links){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Underlines run through descenders such as g, y, and p. `text-decoration-skip-ink: auto` on links that have no class opens a gap at those letters. Links with a class keep the underline the component draws. Full build only.
 
@@ -206,10 +231,11 @@ Underlines run through descenders such as g, y, and p. `text-decoration-skip-ink
 }
 ```
 
-</details>
+</section>
 
-<details id="dotted-abbreviation-underlines" class="rule" markdown="1">
-<summary>Dotted abbreviation underlines</summary>
+<section id="dotted-abbreviation-underlines" class="rule" data-build="full" markdown="1">
+
+## [Dotted abbreviation underlines](#dotted-abbreviation-underlines){:.rule-link} <span class="tag tag--full">Full only</span>
 
 An `abbr` with a `title` has an expansion, and engines disagree on whether they show that. A dotted underline is the cue. Full build only.
 
@@ -219,24 +245,26 @@ An `abbr` with a `title` has an expansion, and engines disagree on whether they 
 }
 ```
 
-</details>
+</section>
 
-<details id="monospace-sizing" class="rule" markdown="1">
-<summary>Monospace sizing</summary>
+<section id="monospace-sizing" class="rule" data-build="full" markdown="1">
 
-WebKit and others shrink `code`, `kbd`, `samp`, and `pre` below `1em` in some parents. Pinning a monospace family and `font-size: 1em` keeps inline code the same size as the surrounding text. Full build only.
+## [Monospace sizing](#monospace-sizing){:.rule-link} <span class="tag tag--full">Full only</span>
+
+WebKit and others shrink `code`, `kbd`, `samp`, and `pre` below `1em` in some parents. Pinning the `ui-monospace` family, with a generic `monospace` fallback, and `font-size: 1em` keeps inline code the same size as the surrounding text. Full build only.
 
 ```css
 :where(code, kbd, samp, pre) {
-  font-family: monospace, monospace;
+  font-family: ui-monospace, monospace;
   font-size: 1em;
 }
 ```
 
-</details>
+</section>
 
-<details id="subscript-and-superscript-offsets" class="rule" markdown="1">
-<summary>Subscript and superscript offsets</summary>
+<section id="subscript-and-superscript-offsets" class="rule" data-build="full" markdown="1">
+
+## [Subscript and superscript offsets](#subscript-and-superscript-offsets){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Default `sub` and `sup` enlarge the line box. A 75% font size, zero line-height, and a relative offset keep the line height of the parent steady. Full build only.
 
@@ -257,10 +285,11 @@ Default `sub` and `sup` enlarge the line box. A 75% font size, zero line-height,
 }
 ```
 
-</details>
+</section>
 
-<details id="inherited-control-typography" class="rule" markdown="1">
-<summary>Inherited control typography</summary>
+<section id="inherited-control-typography" class="rule" data-build="full" markdown="1">
+
+## [Inherited control typography](#inherited-control-typography){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Form controls use the browser's own font. `font: inherit` and `line-height: inherit` on buttons, inputs, selects, and textareas make them match the surrounding type. Full build only.
 
@@ -271,10 +300,11 @@ Form controls use the browser's own font. `font: inherit` and `line-height: inhe
 }
 ```
 
-</details>
+</section>
 
-<details id="borders-on-text-fields" class="rule" markdown="1">
-<summary>Borders on text fields</summary>
+<section id="borders-on-text-fields" class="rule" data-build="full" markdown="1">
+
+## [Borders on text fields](#borders-on-text-fields){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Browsers give text fields different default borders. Text-like inputs and textareas get a consistent `1px` border in `currentColor`. Button, checkbox, color, file, hidden, image, radio, range, reset, and submit inputs are excluded so native chrome is unchanged. Full build only.
 
@@ -291,12 +321,13 @@ Browsers give text fields different default borders. Text-like inputs and textar
 }
 ```
 
-</details>
+</section>
 
-<details id="button-padding" class="rule" markdown="1">
-<summary>Button padding</summary>
+<section id="button-padding" class="rule" data-build="full" markdown="1">
 
-Zero padding makes native buttons too small to hit comfortably. `button` and the button-like types get `1px 6px` of padding back. Full build only.
+## [Button padding](#button-padding){:.rule-link} <span class="tag tag--full">Full only</span>
+
+Zero padding makes native buttons too small to hit comfortably. `button` and the button-like input types are given `1px 6px` of padding back. In practice this holds for `<button>` only: a later `input, textarea` rule sets `padding: 1px` and wins for `<input type="submit|button|reset">` (see [known issues](#known-issues)). Full build only.
 
 ```css
 :where(button, [type="button"], [type="reset"], [type="submit"]) {
@@ -304,10 +335,11 @@ Zero padding makes native buttons too small to hit comfortably. `button` and the
 }
 ```
 
-</details>
+</section>
 
-<details id="pointer-cursor-on-enabled-buttons" class="rule" markdown="1">
-<summary>Pointer cursor on enabled buttons</summary>
+<section id="pointer-cursor-on-enabled-buttons" class="rule" data-build="full" markdown="1">
+
+## [Pointer cursor on enabled buttons](#pointer-cursor-on-enabled-buttons){:.rule-link} <span class="tag tag--full">Full only</span>
 
 Several browsers keep the arrow cursor on buttons. Enabled buttons, and enabled `button`, `reset`, and `submit` inputs, use `cursor: pointer`. Disabled controls stay on the default cursor. Full build only.
 
@@ -320,10 +352,11 @@ Several browsers keep the arrow cursor on buttons. Enabled buttons, and enabled 
 }
 ```
 
-</details>
+</section>
 
-<details id="vertical-textarea-resize" class="rule" markdown="1">
-<summary>Vertical textarea resize</summary>
+<section id="vertical-textarea-resize" class="rule" data-build="full" markdown="1">
+
+## [Vertical textarea resize](#vertical-textarea-resize){:.rule-link} <span class="tag tag--full">Full only</span>
 
 The default resize handle lets a textarea grow sideways and overflow the layout. `resize: vertical` keeps the handle and limits growth to the vertical direction. Full build only.
 
@@ -335,12 +368,13 @@ The default resize handle lets a textarea grow sideways and overflow the layout.
 }
 ```
 
-</details>
+</section>
 
-<details id="placeholder-contrast" class="rule" markdown="1">
-<summary>Placeholder contrast</summary>
+<section id="placeholder-contrast" class="rule" data-build="full" markdown="1">
 
-Placeholder text is often a fixed gray that disappears on a dark field. Inheriting the field color at `opacity: 0.5` keeps the hint visible and tied to the text color. The selector is `::placeholder` itself, so `:where()` does not lower its specificity. Full build only.
+## [Placeholder contrast](#placeholder-contrast){:.rule-link} <span class="tag tag--full">Full only</span>
+
+Browsers paint placeholder text in a fixed gray that can vanish on a dark field. This rule makes it inherit the field color at `opacity: 0.5`, so it follows light and dark themes and still reads as a hint. It does not meet WCAG AA, though: black on white comes out near 3.95:1 against the 4.5:1 minimum (see [known issues](#known-issues)). The selector is `::placeholder` itself, so `:where()` does not lower its specificity. Full build only.
 
 ```css
 ::placeholder {
@@ -349,10 +383,11 @@ Placeholder text is often a fixed gray that disappears on a dark field. Inheriti
 }
 ```
 
-</details>
+</section>
 
-<details id="list-indentation" class="rule" markdown="1">
-<summary>List indentation</summary>
+<section id="list-indentation" class="rule" data-build="both" markdown="1">
+
+## [List indentation](#list-indentation){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 Clearing padding on every element also removes the space that holds list markers. `ul`, `ol`, and `menu` get `padding-inline-start: 40px` so markers stay visible in either writing direction ([#382](https://github.com/ikrishg/reseter.css/issues/382)). Ships in the full build and in mini.
 
@@ -362,10 +397,11 @@ Clearing padding on every element also removes the space that holds list markers
 }
 ```
 
-</details>
+</section>
 
-<details id="unstyled-semantic-lists" class="rule" markdown="1">
-<summary>Unstyled semantic lists</summary>
+<section id="unstyled-semantic-lists" class="rule" data-build="both" markdown="1">
+
+## [Unstyled semantic lists](#unstyled-semantic-lists){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 Navigation and toolbars often use a list with `role="list"` and should render the items in a line of controls. Those lists drop the marker and the indent. Ships in the full build and in mini.
 
@@ -376,10 +412,11 @@ Navigation and toolbars often use a list with `role="list"` and should render th
 }
 ```
 
-</details>
+</section>
 
-<details id="responsive-media" class="rule" markdown="1">
-<summary>Responsive media</summary>
+<section id="responsive-media" class="rule" data-build="both" markdown="1">
+
+## [Responsive media](#responsive-media){:.rule-link} <span class="tag tag--both">Full and mini</span>
 
 `img`, `picture`, `video`, `canvas`, and `svg` are inline by default and can spill out of a narrow parent. They become blocks, cap their inline size at 100%, and the replaced elements keep `block-size: auto` so the aspect ratio holds ([#389](https://github.com/ikrishg/reseter.css/issues/389)). Ships in the full build and in mini.
 
@@ -394,10 +431,11 @@ Navigation and toolbars often use a list with `role="list"` and should render th
 }
 ```
 
-</details>
+</section>
 
-<details id="icon-fill-from-current-color" class="rule" markdown="1">
-<summary>Icon fill from current color</summary>
+<section id="icon-fill-from-current-color" class="rule" data-build="full" markdown="1">
+
+## [Icon fill from current color](#icon-fill-from-current-color){:.rule-link} <span class="tag tag--full">Full only</span>
 
 An inline SVG ignores the text color when it has no fill. SVGs without a `fill` attribute use `currentColor`, so icons follow the surrounding color. Full build only.
 
@@ -407,10 +445,11 @@ An inline SVG ignores the text color when it has no fill. SVGs without a `fill` 
 }
 ```
 
-</details>
+</section>
 
-<details id="open-dialog-layout" class="rule" markdown="1">
-<summary>Open dialog layout</summary>
+<section id="open-dialog-layout" class="rule" data-build="full" markdown="1">
+
+## [Open dialog layout](#open-dialog-layout){:.rule-link} <span class="tag tag--full">Full only</span>
 
 An open `dialog` is sized and colored differently across engines. This rule centers it, paints it with `Canvas` and `CanvasText`, and fits the box to its content. A closed dialog is hidden by the unlayered rule below. Full build only.
 
@@ -428,10 +467,11 @@ An open `dialog` is sized and colored differently across engines. This rule cent
 }
 ```
 
-</details>
+</section>
 
-<details id="table-color-and-indent" class="rule" markdown="1">
-<summary>Table color and indent</summary>
+<section id="table-color-and-indent" class="rule" data-build="full" markdown="1">
+
+## [Table color and indent](#table-color-and-indent){:.rule-link} <span class="tag tag--full">Full only</span>
 
 A table can inherit a text indent from an ancestor, and its border color may stay on the user-agent default. `text-indent: 0` and `border-color: inherit` follow the surrounding text. Full build only. Mini collapses table borders in its own rule, further down.
 
@@ -444,10 +484,11 @@ A table can inherit a text indent from an ancestor, and its border color may sta
 
 <span id="cascade"></span>
 
-</details>
+</section>
 
-<details id="hide-closed-dialogs" class="rule" markdown="1">
-<summary>Hide closed dialogs</summary>
+<section id="hide-closed-dialogs" class="rule" data-build="full" markdown="1">
+
+## [Hide closed dialogs](#hide-closed-dialogs){:.rule-link} <span class="tag tag--full">Full only</span>
 
 A `dialog` without the `open` attribute has to stay off screen. This rule sets `display: none` on that state. It lives outside `@layer reset`, so an unlayered author style is what overrides it, and a rule inside the reset layer cannot reveal a closed dialog. Full build only.
 
@@ -457,10 +498,11 @@ A `dialog` without the `open` attribute has to stay off screen. This rule sets `
 }
 ```
 
-</details>
+</section>
 
-<details id="the-hidden-attribute" class="rule" markdown="1">
-<summary>The hidden attribute</summary>
+<section id="the-hidden-attribute" class="rule" data-build="full" markdown="1">
+
+## [The hidden attribute](#the-hidden-attribute){:.rule-link} <span class="tag tag--full">Full only</span>
 
 The `hidden` attribute has to win against a class that sets `display`. The selector is written without `:where()`, so its specificity is (0, 2, 0). `hidden="until-found"` is left alone so find-in-page can reveal it. This rule is also outside `@layer reset`. Full build only.
 
@@ -470,10 +512,11 @@ The `hidden` attribute has to win against a class that sets `display`. The selec
 }
 ```
 
-</details>
+</section>
 
-<details id="frameless-iframes" class="rule" markdown="1">
-<summary>Frameless iframes</summary>
+<section id="frameless-iframes" class="rule" data-build="mini" markdown="1">
+
+## [Frameless iframes](#frameless-iframes){:.rule-link} <span class="tag tag--mini">Mini only</span>
 
 Browsers draw a border around `iframe`. Mini removes it. Mini only.
 
@@ -483,10 +526,11 @@ Browsers draw a border around `iframe`. Mini removes it. Mini only.
 }
 ```
 
-</details>
+</section>
 
-<details id="collapsed-table-borders" class="rule" markdown="1">
-<summary>Collapsed table borders</summary>
+<section id="collapsed-table-borders" class="rule" data-build="mini" markdown="1">
+
+## [Collapsed table borders](#collapsed-table-borders){:.rule-link} <span class="tag tag--mini">Mini only</span>
 
 Separate table borders leave a gap between cells. Mini collapses the borders and clears the spacing. Mini only.
 
@@ -497,28 +541,40 @@ Separate table borders leave a gap between cells. Mini collapses the borders and
 }
 ```
 
-</details>
+</section>
 
-<script>
-(function () {
-  function openId(id) {
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (el && el.tagName === "DETAILS") el.open = true;
-  }
+<section id="known-issues" class="issues" markdown="1">
 
-  function openTarget() {
-    openId(location.hash.slice(1));
-  }
+## Known issues in 3.0.1
 
-  openTarget();
-  window.addEventListener("hashchange", openTarget);
+Each of these was reproduced in Chromium 161, Firefox 162 and WebKit 27.2 against version 3.0.1. The fixes go in your own stylesheet, after the reset.
 
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest("a[href^='#']");
-    if (!link) return;
-    openId(link.getAttribute("href").slice(1));
-  });
-})();
-</script>
+### Popover dialogs stay hidden
+{:.issue}
 
+<span class="tag tag--full">Full build</span> A `<dialog popover>` never becomes visible. The unlayered rule `:where(dialog):not([open])` sets `display: none`, and a popover dialog is never `[open]`, so it stays hidden even when the popover is showing. Workaround: add `dialog:popover-open { display: block }` to your own unlayered CSS.
+
+### Submit, button and reset inputs get 1px padding
+{:.issue}
+
+<span class="tag tag--full">Full build</span> `<input type="submit">`, `type="button"` and `type="reset"` end up with `padding: 1px` instead of `1px 6px`, because the later `input, textarea` padding rule wins. `<button>` elements are not affected. Workaround: set the padding you want on those inputs yourself.
+
+### The hidden attribute on media
+{:.issue}
+
+<span class="tag tag--mini">Mini build</span> `hidden` has no effect on `img`, `video`, `canvas` or `picture`. Mini sets `display: block` on them and has no `[hidden]` rule. Workaround: add `[hidden] { display: none }`.
+
+### Popovers and modal dialogs lose their centring
+{:.issue}
+
+<span class="tag tag--both">Both builds</span> `[popover]` elements lose the browser's default centring, because the universal rule sets `margin: 0`. In the mini build, modal dialogs lose it too. Workaround: add `[popover], dialog { margin: auto }`.
+
+### Placeholder contrast is below WCAG AA
+{:.issue}
+
+<span class="tag tag--full">Full build</span> Placeholder text at 50% opacity measures about 3.95:1 for black on white, under the 4.5:1 minimum for normal text. Workaround: set your own `::placeholder` color, or an `opacity` of about 0.6 or higher on light themes, and check the result.
+
+</section>
+
+</div>
+</div>

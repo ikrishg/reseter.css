@@ -1,0 +1,32 @@
+<h1>Harbour notes</h1>
+<p>A short report on the <a href="#">morning ferry</a>, written for the <abbr title="Port Authority">PA</abbr> newsletter. Tide tables are in <code>tides.csv</code>; water is H<sub>2</sub>O and the fare rises with x<sup>2</sup> distance.</p>
+<p>A second paragraph, to show how adjacent paragraphs are spaced.</p>
+<h2>Timetable</h2>
+<ul>
+  <li>Departures from the north pier</li>
+  <li>Bikes travel free</li>
+</ul>
+<form onsubmit="return false">
+  <p><input type="text" placeholder="Your email" aria-label="Your email"></p>
+  <p><select aria-label="Route"><option>North pier</option><option>South pier</option></select></p>
+  <p><textarea rows="2" placeholder="Notes" aria-label="Notes"></textarea></p>
+  <p><button type="button">Button</button> <input type="submit" value="Submit input"></p>
+  <fieldset>
+    <legend>Seating</legend>
+    <label><input type="radio" name="s" checked> Inside</label>
+    <label><input type="radio" name="s"> Deck</label>
+  </fieldset>
+</form>
+<table>
+  <caption>Fares</caption>
+  <thead><tr><th>Zone</th><th>Adult</th><th>Child</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>2.40</td><td>1.20</td></tr>
+    <tr><td>2</td><td>3.60</td><td>1.80</td></tr>
+  </tbody>
+</table>
+<img src="{{ '/assets/img/showcase/mielo.jpg' | relative_url }}" width="1280" height="800" alt="A documentation page, shown at its full 1280 pixel width">
+<details>
+  <summary>Accessibility notes</summary>
+  <p>Step-free boarding at both piers.</p>
+</details>

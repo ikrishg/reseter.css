@@ -1,8 +1,5 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 4.3"
+# GitHub Pages' legacy builder runs Jekyll 3.10.0 with this gem's pinned plugins.
+gem "github-pages", group: :jekyll_plugins
 gem "webrick", "~> 1.8"
-
-group :jekyll_plugins do
-  gem "jekyll-relative-links"
-end
