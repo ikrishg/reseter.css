@@ -13,9 +13,11 @@
     var status = document.createElement("span");
     status.className = "visually-hidden";
     status.setAttribute("role", "status");
+    var timer;
     var report = function (message) {
+      clearTimeout(timer);
       btn.textContent = status.textContent = message;
-      setTimeout(function () { btn.textContent = "Copy"; status.textContent = ""; }, 1600);
+      timer = setTimeout(function () { btn.textContent = "Copy"; status.textContent = ""; }, 1600);
     };
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(code.textContent).then(function () {
@@ -56,7 +58,7 @@
   // Reference: filter rules by build, and make sure a hash target is visible.
   var filter = document.querySelector("[data-ref-filter]");
   if (filter) {
-    var rules = Array.prototype.slice.call(document.querySelectorAll("section.rule"));
+    var rules = Array.prototype.slice.call(document.querySelectorAll("section.rule, .rule [data-build]"));
     var items = Array.prototype.slice.call(document.querySelectorAll(".ref-toc li[data-build]"));
     var buttons = Array.prototype.slice.call(filter.querySelectorAll("button"));
     var count = document.createElement("p");
@@ -81,7 +83,7 @@
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === mode));
       });
       markScrollable();
-      count.textContent = mode === "all" ? "" : "Showing " + shown + " of " + items.length + " rules.";
+      count.textContent = mode === "all" ? "" : "Showing " + shown + " of " + items.length + " sections.";
     };
     buttons.forEach(function (b) {
       b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); });
