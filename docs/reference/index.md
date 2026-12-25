@@ -162,6 +162,8 @@ User-agent heading margins use physical `margin-top` and `margin-bottom`, so the
 }
 ```
 
+<div data-build="mini" markdown="1">
+
 Mini only:
 
 ```css
@@ -170,6 +172,8 @@ Mini only:
   line-height: 1.5;
 }
 ```
+
+</div>
 
 </section>
 
