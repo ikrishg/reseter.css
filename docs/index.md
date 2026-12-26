@@ -3,7 +3,7 @@ layout: default
 bare: true
 title: Home
 seo_title: "reseter.css: a CSS reset for modern browsers"
-description: reseter.css gives every browser the same styling baseline, in a full build (951 bytes with Brotli) and a mini build (280 bytes with Brotli). Install from npm or a CDN.
+description: reseter.css gives every browser the same styling baseline, in a full build (961 bytes with Brotli) and a mini build (320 bytes with Brotli). Install from npm or a CDN.
 ---
 <section class="intro wrap" aria-labelledby="top">
   <h1 id="top">A CSS reset that gives every browser the same starting point</h1>
@@ -21,8 +21,8 @@ description: reseter.css gives every browser the same styling baseline, in a ful
   </div>
   <dl class="facts">
     <div><dt>Version</dt><dd>{{ site.reseter_version }}</dd></div>
-    <div><dt>Full build</dt><dd>951 bytes, Brotli</dd></div>
-    <div><dt>Mini build</dt><dd>280 bytes, Brotli</dd></div>
+    <div><dt>Full build</dt><dd>961 bytes, Brotli</dd></div>
+    <div><dt>Mini build</dt><dd>320 bytes, Brotli</dd></div>
     <div><dt>Needs</dt><dd>Chrome 99, Firefox 97, Safari 15.4</dd></div>
   </dl>
 </section>
@@ -32,7 +32,7 @@ description: reseter.css gives every browser the same styling baseline, in a ful
     <h2 id="specimen-h">What it does to your page</h2>
   </div>
   <div class="band__body">
-    <p>This is one fixed piece of HTML, drawn three times by your browser: with no reset, with the full build and with the mini build. Both resets load from the pinned {{ site.reseter_version }} files on jsDelivr, not from screenshots.</p>
+    <p>This is one fixed piece of HTML, drawn three times by your browser: with no reset, with the full build and with the mini build. Both resets load the latest published 3.x files from jsDelivr, not from screenshots.</p>
     <div class="specimen" data-specimen>
       <fieldset class="specimen__ctl" data-specimen-ctl>
         <legend>Show</legend>
@@ -82,17 +82,17 @@ description: reseter.css gives every browser the same styling baseline, in a ful
           <tr><th scope="col">Reset</th><th scope="col" class="num">Minified</th><th scope="col" class="num">Gzip</th><th scope="col" class="num">Brotli</th><th scope="col"><span class="visually-hidden">Brotli size as a bar</span></th></tr>
         </thead>
         <tbody>
-          <tr class="is-ours"><th scope="row">reseter.css {{ site.reseter_version }} mini</th><td class="num">841</td><td class="num">364</td><td class="num">280</td><td><span class="bar" style="--w:29.4%" aria-hidden="true"></span></td></tr>
-          <tr><th scope="row">reset-css 5.0.2</th><td class="num">810</td><td class="num">461</td><td class="num">337</td><td><span class="bar" style="--w:35.4%" aria-hidden="true"></span></td></tr>
-          <tr><th scope="row">the-new-css-reset 1.11.3</th><td class="num">942</td><td class="num">455</td><td class="num">355</td><td><span class="bar" style="--w:37.3%" aria-hidden="true"></span></td></tr>
-          <tr><th scope="row">modern-normalize 3.0.1</th><td class="num">1,113</td><td class="num">609</td><td class="num">473</td><td><span class="bar" style="--w:49.7%" aria-hidden="true"></span></td></tr>
-          <tr><th scope="row">normalize.css 8.0.1</th><td class="num">1,751</td><td class="num">758</td><td class="num">582</td><td><span class="bar" style="--w:61.2%" aria-hidden="true"></span></td></tr>
-          <tr><th scope="row">sanitize.css 13.0.0</th><td class="num">2,092</td><td class="num">916</td><td class="num">733</td><td><span class="bar" style="--w:77.1%" aria-hidden="true"></span></td></tr>
-          <tr class="is-ours"><th scope="row">reseter.css {{ site.reseter_version }} full</th><td class="num">3,244</td><td class="num">1,164</td><td class="num">951</td><td><span class="bar" style="--w:100%" aria-hidden="true"></span></td></tr>
+          <tr class="is-ours"><th scope="row">reseter.css {{ site.reseter_version }} mini</th><td class="num">928</td><td class="num">405</td><td class="num">320</td><td><span class="bar" style="--w:33.3%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">reset-css 5.0.2</th><td class="num">810</td><td class="num">461</td><td class="num">337</td><td><span class="bar" style="--w:35.1%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">the-new-css-reset 1.11.3</th><td class="num">942</td><td class="num">455</td><td class="num">355</td><td><span class="bar" style="--w:36.9%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">modern-normalize 3.0.1</th><td class="num">1,113</td><td class="num">609</td><td class="num">473</td><td><span class="bar" style="--w:49.2%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">normalize.css 8.0.1</th><td class="num">1,751</td><td class="num">758</td><td class="num">582</td><td><span class="bar" style="--w:60.6%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">sanitize.css 13.0.0</th><td class="num">2,092</td><td class="num">916</td><td class="num">733</td><td><span class="bar" style="--w:76.3%" aria-hidden="true"></span></td></tr>
+          <tr class="is-ours"><th scope="row">reseter.css {{ site.reseter_version }} full</th><td class="num">3,296</td><td class="num">1,178</td><td class="num">961</td><td><span class="bar" style="--w:100%" aria-hidden="true"></span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Measured 2026-12-25. Every file was minified with the same Lightning CSS 1.33.0, then compressed with gzip -9 and Brotli. Raw minified size is not the whole story: reset-css is 31 bytes smaller than reseter mini before compression, and the order changes after it. These resets also do different jobs, so a smaller file is not a like-for-like saving.</p>
+    <p class="note">Measured 2026-12-26. Every file was minified with the same Lightning CSS 1.33.0, then compressed with gzip -9 and Brotli. Raw minified size is not the whole story: reset-css is 118 bytes smaller than reseter mini before compression, and the order changes after it. These resets also do different jobs, so a smaller file is not a like-for-like saving.</p>
   </div>
 </section>
 
@@ -112,7 +112,7 @@ description: reseter.css gives every browser the same styling baseline, in a ful
   <div class="band__body">
     <ul class="links" role="list">
       <li><a href="{{ '/getting-started/' | relative_url }}">Get started</a><span>Install, import order, framework recipes, full versus mini.</span></li>
-      <li><a href="{{ '/reference/' | relative_url }}">Reference</a><span>Every rule, the build that ships it, and known issues in {{ site.reseter_version }}.</span></li>
+      <li><a href="{{ '/reference/' | relative_url }}">Reference</a><span>Every rule, the build that ships it, and the 3.0.1 bugs fixed in 3.1.0.</span></li>
       <li><a href="{{ '/awesome/' | relative_url }}">In the wild</a><span>Sites that use it, and articles and lists that mention it.</span></li>
       <li><a href="{{ site.changelog }}">Changelog</a><span>What changed in each release.</span></li>
       <li><a href="{{ site.npm }}">npm package</a><span>Published versions and downloads.</span></li>

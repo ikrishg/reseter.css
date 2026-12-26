@@ -75,4 +75,12 @@
     border-collapse: collapse;
     border-spacing: 0;
   }
+
+  :where(dialog, [popover]) {
+    margin: auto;
+  }
+
+  [hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
 }

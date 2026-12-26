@@ -29,7 +29,7 @@ npm install reseter.css
 ### Through CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css@3.0.1/dist/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css@3.1.0/dist/index.min.css">
 ```
 
 Load your CSS **after** reseter.css.
@@ -40,15 +40,15 @@ Load your CSS **after** reseter.css.
 
 **[https://ikrishg.github.io/reseter.css/](https://ikrishg.github.io/reseter.css/)**
 
-Rendering bugs known in the current release, with workarounds, are listed under
-[known issues](https://ikrishg.github.io/reseter.css/reference/#known-issues).
+Still on 3.0.1? Its rendering bugs, all fixed in 3.1.0, are listed with workarounds under
+[fixed in 3.1.0](https://ikrishg.github.io/reseter.css/reference/#known-issues).
 
 ## Size and browser support
 
 | Build | Minified | gzip | Brotli |
 | --- | --- | --- | --- |
-| Full (`dist/index.min.css`) | 3,244 B | 1,164 B | 951 B |
-| Mini (`dist/mini.min.css`) | 841 B | 364 B | 280 B |
+| Full (`dist/index.min.css`) | 3,296 B | 1,178 B | 961 B |
+| Mini (`dist/mini.min.css`) | 928 B | 405 B | 320 B |
 
 The rules are in `@layer reset`, so they need Chrome or Edge 99, Firefox 97, or Safari 15.4. Older browsers skip them.
 

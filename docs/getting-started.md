@@ -307,7 +307,7 @@ const GlobalStyle = createGlobalStyle`
 
 Choose **full** when the page uses native forms, links, dialogs, or the reset’s typography defaults. Choose **mini** when a UI library already styles controls and you only need the shared layout base: border-box, heading scale, lists, and responsive media.
 
-Load one build, not both. The full build is 3,244 bytes minified (951 with Brotli); mini is 841 (280 with Brotli). [Sizes and how they were measured]({{ '/' | relative_url }}#sizes).
+Load one build, not both. The full build is 3,296 bytes minified (961 with Brotli); mini is 928 (320 with Brotli). [Sizes and how they were measured]({{ '/' | relative_url }}#sizes).
 
 <div class="table-scroll" markdown="1">
 
@@ -337,9 +337,10 @@ Load one build, not both. The full build is 3,244 bytes minified (951 with Brotl
 | [Responsive media]({{ '/reference/' | relative_url }}#responsive-media) | Yes | Yes |
 | [Icon fill from current color]({{ '/reference/' | relative_url }}#icon-fill-from-current-color) | Yes | No |
 | [Open dialog layout]({{ '/reference/' | relative_url }}#open-dialog-layout) | Yes | No |
+| [Centered dialogs and popovers]({{ '/reference/' | relative_url }}#centered-dialogs-and-popovers) | Yes | Yes |
 | [Table color and indent]({{ '/reference/' | relative_url }}#table-color-and-indent) | Yes | No |
 | [Hide closed dialogs]({{ '/reference/' | relative_url }}#hide-closed-dialogs) | Yes | No |
-| [The hidden attribute]({{ '/reference/' | relative_url }}#the-hidden-attribute) | Yes | No |
+| [The hidden attribute]({{ '/reference/' | relative_url }}#the-hidden-attribute) | Yes | Yes |
 | [Other rules]({{ '/reference/' | relative_url }}#other-rules) | Yes | No |
 | [Frameless iframes]({{ '/reference/' | relative_url }}#frameless-iframes) | No | Yes |
 | [Collapsed table borders]({{ '/reference/' | relative_url }}#collapsed-table-borders) | No | Yes |
