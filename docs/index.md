@@ -32,7 +32,7 @@ description: reseter.css gives every browser the same styling baseline, in a ful
     <h2 id="specimen-h">What it does to your page</h2>
   </div>
   <div class="band__body">
-    <p>This is one fixed piece of HTML, drawn three times by your browser: with no reset, with the full build and with the mini build. Both resets load from the pinned {{ site.reseter_version }} files on jsDelivr, not from screenshots.</p>
+    <p>This is one fixed piece of HTML, drawn three times by your browser: with no reset, with the full build and with the mini build. Both resets load the latest published 3.x files from jsDelivr, not from screenshots.</p>
     <div class="specimen" data-specimen>
       <fieldset class="specimen__ctl" data-specimen-ctl>
         <legend>Show</legend>

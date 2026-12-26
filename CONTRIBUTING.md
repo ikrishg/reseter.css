@@ -90,10 +90,11 @@ This repository does **not** use semantic-release or other automated publish bot
 
 Maintainers cut releases manually:
 
-1. Update [CHANGELOG.md](CHANGELOG.md) and bump the version in [package.json](package.json), `README.md` and `docs/_config.yml`.
-2. Run `pnpm install` (if dependencies changed), `pnpm run build` and `pnpm test`.
-3. Commit the version/changelog/dist changes on `main`.
+1. Date the entry in [CHANGELOG.md](CHANGELOG.md) and bump the version in [package.json](package.json), `README.md` and `docs/_config.yml` (`reseter_version`, `reseter_published_version`, `reseter_cdn` and `reseter_cdn_mini`). Do all of them before step 2: the tests compare them.
+2. Run `pnpm install`, `pnpm run build` and `pnpm test`. The first time, also run `npx playwright install`.
+3. Commit the version/changelog/dist changes on `main` and push. The docs deploy now, and their copy-paste links return 404 until step 5, so do not stop here.
 4. Tag the release (for example `git tag v3.0.0`) and push only that tag. Re-creating an old tag runs the 2021 workflow stored in it.
 5. Publish to npm: `pnpm publish` (from a clean tree with `prepublishOnly` build).
+6. After a new major version is on npm, change `reseter_cdn_live` in `docs/_config.yml` to match. The site loads its own styles and demos from that range.
 
 GitHub release notes can be copied from the CHANGELOG entry for that version.
