@@ -1,0 +1,27 @@
+{%- if page.url == '/' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "reseter.css",
+  "description": "A CSS reset that puts every browser on the same baseline, in a full build and a mini build.",
+  "url": "{{ '/' | absolute_url }}",
+  "codeRepository": "{{ site.repo }}",
+  "programmingLanguage": "CSS",
+  "version": "{{ site.reseter_version }}",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Krish Gupta", "url": "https://github.com/ikrishg" }
+}
+</script>
+{%- elsif page.breadcrumb -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "reseter.css", "item": "{{ '/' | absolute_url }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ page.breadcrumb }}", "item": "{{ page.url | absolute_url }}" }
+  ]
+}
+</script>
+{%- endif -%}

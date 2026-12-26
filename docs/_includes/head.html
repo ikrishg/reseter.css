@@ -1,9 +1,37 @@
+{%- assign desc = page.description | default: site.description | replace: "__RESETER_VERSION__", site.reseter_version -%}
+{%- assign ttl = page.seo_title | default: page.title -%}
+{%- if page.seo_title -%}{%- assign full_title = page.seo_title -%}{%- else -%}{%- assign full_title = ttl | append: " · reseter.css" -%}{%- endif -%}
+{%- assign canonical = page.url | absolute_url -%}
+{%- assign og_image = '/assets/img/og.png' | absolute_url -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>
-  {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
-</title>
-<meta name="description" content="{{ page.description | default: site.description | replace: "__RESETER_VERSION__", site.reseter_version }}">
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ desc | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1226" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="reseter.css">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="reseter.css: a CSS reset that puts every browser on the same baseline">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ full_title | escape }}">
+<meta name="twitter:description" content="{{ desc | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="{{ site.reseter_cdn }}/dist/index.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.reseter_version }}">
 <link rel="icon" href="{{ '/assets/img/logo.svg' | relative_url }}" type="image/svg+xml">
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.reseter_version }}" defer></script>
+{% include jsonld.html %}
+{%- if site.google_analytics and site.google_analytics != "" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{ site.google_analytics }}");</script>
+{%- endif %}
