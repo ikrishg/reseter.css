@@ -386,7 +386,6 @@ main th {
 .hero img {
   width: 5rem;
   height: 5rem;
-  /* reseter.css makes img a block, so text-align alone does not centre it */
   margin-inline: auto;
 }
 
