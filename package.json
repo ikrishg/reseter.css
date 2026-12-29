@@ -2,18 +2,50 @@
   "name": "reseter.css",
   "version": "3.0.1",
   "packageManager": "pnpm@10.15.0",
-  "description": "The Modern CSS Reset 🚀",
+  "description": "The modern CSS reset",
   "main": "dist/index.min.css",
   "style": "dist/index.min.css",
   "exports": {
-    ".": "./dist/index.min.css",
-    "./mini": "./dist/mini.min.css",
-    "./dist/index.css": "./dist/index.css",
-    "./dist/index.min.css": "./dist/index.min.css",
-    "./dist/mini.css": "./dist/mini.css",
-    "./dist/mini.min.css": "./dist/mini.min.css",
-    "./css/reseter.css": "./css/reseter.min.css",
-    "./css/reseter.min.css": "./css/reseter.min.css",
+    ".": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/index.min.css",
+      "default": "./dist/index.min.css"
+    },
+    "./mini": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/mini.min.css",
+      "default": "./dist/mini.min.css"
+    },
+    "./dist/index.css": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/index.css",
+      "default": "./dist/index.css"
+    },
+    "./dist/index.min.css": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/index.min.css",
+      "default": "./dist/index.min.css"
+    },
+    "./dist/mini.css": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/mini.css",
+      "default": "./dist/mini.css"
+    },
+    "./dist/mini.min.css": {
+      "types": "./types/css.d.ts",
+      "style": "./dist/mini.min.css",
+      "default": "./dist/mini.min.css"
+    },
+    "./css/reseter.css": {
+      "types": "./types/css.d.ts",
+      "style": "./css/reseter.min.css",
+      "default": "./css/reseter.min.css"
+    },
+    "./css/reseter.min.css": {
+      "types": "./types/css.d.ts",
+      "style": "./css/reseter.min.css",
+      "default": "./css/reseter.min.css"
+    },
     "./package.json": "./package.json"
   },
   "keywords": [
@@ -27,7 +59,7 @@
     "reseter",
     "reseter.css"
   ],
-  "homepage": "https://github.com/ikrishg/reseter.css#readme",
+  "homepage": "https://ikrishg.github.io/reseter.css/",
   "license": "MIT",
   "author": "Krish Gupta <krish@krishg.com> (https://github.com/ikrishg)",
   "bugs": {
@@ -38,6 +70,7 @@
     "dist",
     "css",
     "src",
+    "types",
     "CHANGELOG.md"
   ],
   "repository": {
@@ -48,17 +81,16 @@
     "access": "public"
   },
   "scripts": {
-    "build:css": "node scripts/build-css.js",
-    "postbuild:css": "node scripts/copy-css-aliases.js",
-    "compress": "bundlewatch --config .bundlewatch.config.js",
-    "build": "pnpm run build:css && pnpm run compress",
+    "build": "node scripts/build-css.js && node scripts/copy-css-aliases.js",
+    "test": "pnpm run test:package && pnpm run test:browsers",
+    "test:package": "node --test test/package.test.js",
+    "test:browsers": "playwright test",
     "prepack": "node scripts/copy-css-aliases.js",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build && pnpm run test:package"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "browserslist": "4.28.1",
-    "brotli-size": "4.0.0",
-    "bundlewatch": "0.4.1",
     "lightningcss": "1.33.0"
   }
 }

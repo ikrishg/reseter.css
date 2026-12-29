@@ -1,5 +1,5 @@
 title: reseter.css
-description: The Modern CSS Reset — cross-browser normalization with a compact footprint.
+description: A CSS reset that puts every browser on the same baseline. Install with npm or a CDN tag, in a full build or a mini build.
 baseurl: "/reseter.css"
 url: "https://ikrishg.github.io"
 lang: en
@@ -11,6 +11,9 @@ kramdown:
   parse_block_html: false
 
 permalink: pretty
+
+plugins:
+  - jekyll-sitemap
 
 exclude:
   - Gemfile
@@ -24,3 +27,8 @@ reseter_cdn: "https://cdn.jsdelivr.net/npm/reseter.css@3.0.1"
 reseter_cdn_mini: "https://cdn.jsdelivr.net/npm/reseter.css@3.0.1/dist/mini.min.css"
 repo: "https://github.com/ikrishg/reseter.css"
 npm: "https://www.npmjs.com/package/reseter.css"
+changelog: "https://github.com/ikrishg/reseter.css/blob/main/CHANGELOG.md"
+
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to emit no
+# analytics script and make no analytics requests.
+google_analytics: ""

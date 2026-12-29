@@ -28,5 +28,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build and bundlewatch
+      - name: Build
         run: pnpm run build
+
+      - name: Check that dist/ matches src/
+        run: git diff --exit-code dist
+
+      - name: Test package
+        run: pnpm run test:package
+
+      - name: Install browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+
+      - name: Test in browsers
+        run: pnpm run test:browsers
