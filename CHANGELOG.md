@@ -2,13 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 3.1.0 (unreleased)
 
-No change to the CSS: `dist/` is identical to 3.0.1.
+These fixes change how some elements render, so check your forms, dialogs and popovers when you upgrade.
+
+### Fixes
+
+- **Full:** `<dialog popover>` is visible when its popover is showing.
+- **Full:** `<input type="submit">`, `type="button"` and `type="reset"` get the same `1px 6px` padding as `<button>`.
+- **Full:** placeholder opacity goes from 0.5 to 0.6, so black on white passes the WCAG AA contrast minimum.
+- **Mini:** `hidden` works on `img`, `picture`, `video` and `canvas`.
+- **Both:** popovers are centered again. In mini, so are modal dialogs.
+
+Brotli size: full 951 B to 961 B, mini 280 B to 320 B.
+
+### Chore
 
 - Add type declarations to every exported CSS path, so `import "reseter.css"` type-checks.
 - Test the built CSS in Chromium, Firefox and WebKit, and check sizes, exports and the rules quoted in the docs.
-- Document known rendering issues in 3.0.1, with workarounds.
+- Document the rendering bugs in 3.0.1, with workarounds for anyone staying on it.
 - Redesign the documentation site.
 - Remove `bundlewatch` and `brotli-size`; size limits are now a local test.
 

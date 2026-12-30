@@ -108,6 +108,10 @@
     border: 1px solid;
   }
 
+  :where(input, textarea) {
+    padding: 1px;
+  }
+
   :where(button, [type="button"], [type="reset"], [type="submit"]) {
     padding: 1px 6px;
   }
@@ -123,10 +127,6 @@
 
   :where(input) {
     overflow: visible;
-  }
-
-  :where(input, textarea) {
-    padding: 1px;
   }
 
   :where(fieldset) {
@@ -163,7 +163,7 @@
 
   ::placeholder {
     color: inherit;
-    opacity: .5;
+    opacity: .6;
   }
 
   :where(ul, ol, menu) {
@@ -240,7 +240,6 @@
     border: solid;
     block-size: fit-content;
     inline-size: fit-content;
-    margin: auto;
     padding: 1em;
     display: block;
     inset-inline: 0;
@@ -253,8 +252,12 @@
   :where(template) {
     display: none;
   }
+
+  :where(dialog, [popover]) {
+    margin: auto;
+  }
 }
 
-:where(dialog):not([open]), [hidden]:not([hidden="until-found" i]) {
+:where(dialog):not([open]):not(:where(:popover-open)), [hidden]:not([hidden="until-found" i]) {
   display: none;
 }

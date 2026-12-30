@@ -145,19 +145,13 @@ test.describe("full build", () => {
   });
 });
 
-/**
- * Bugs in the published 3.0.1. Fixing them changes rendered output, so they
- * wait for a release that says so. `test.fail` asserts that each one still
- * happens: when a fix lands the test goes red until the marker is removed.
- * Each workaround is the one in the docs, under Known issues.
- */
+/** Bugs in 3.0.1, fixed in 3.1.0. */
 const show = (el) => el.showPopover();
-const known = [
+const fixed = [
   {
     title: "full: a dialog popover becomes visible",
     css: builds.full,
     body: "<dialog popover>hi</dialog>",
-    workaround: "dialog:popover-open { display: block }",
     check: async (page) => {
       await page.locator("dialog").evaluate(show);
       expect(await style(page, "dialog", "display")).toBe("block");
@@ -167,7 +161,6 @@ const known = [
     title: "full: input buttons get the same padding as button",
     css: builds.full,
     body: "<input type=submit value=Go>",
-    workaround: "[type='button'], [type='reset'], [type='submit'] { padding: 1px 6px }",
     check: async (page) => {
       expect(await style(page, "input", "padding")).toBe("1px 6px");
     },
@@ -176,7 +169,6 @@ const known = [
     title: "full: placeholder contrast reaches 4.5:1 for black on white",
     css: builds.full,
     body: "<input placeholder=hi>",
-    workaround: "::placeholder { opacity: 0.6 }",
     check: async (page) => {
       const alpha = Number(await style(page, "input", "opacity", "::placeholder"));
       const c = 1 - alpha;
@@ -188,7 +180,6 @@ const known = [
     title: "mini: hidden hides an image",
     css: builds.mini,
     body: `<img hidden src="${PIXEL}" width="50" height="50" alt="">`,
-    workaround: "[hidden]:not([hidden='until-found' i]) { display: none }",
     check: async (page) => {
       expect(await style(page, "img", "display")).toBe("none");
     },
@@ -197,7 +188,6 @@ const known = [
     title: `${name}: a popover is centred`,
     css,
     body: "<div popover>hi</div>",
-    workaround: "[popover], dialog { margin: auto }",
     check: async (page) => {
       await page.locator("div").evaluate(show);
       expect(await offCentre(page, "div")).toBeLessThanOrEqual(1);
@@ -207,7 +197,6 @@ const known = [
     title: "mini: a modal dialog is centred",
     css: builds.mini,
     body: "<dialog>hi</dialog>",
-    workaround: "[popover], dialog { margin: auto }",
     check: async (page) => {
       await page.locator("dialog").evaluate((el) => el.showModal());
       expect(await offCentre(page, "dialog")).toBeLessThanOrEqual(1);
@@ -215,17 +204,23 @@ const known = [
   },
 ];
 
-for (const { title, css, body, workaround, check } of known) {
-  test.describe("known issue", () => {
-    test(title, async ({ page }) => {
-      test.fail();
-      await render(page, css, body);
-      await check(page);
-    });
+for (const { title, css, body, check } of fixed) {
+  test(title, async ({ page }) => {
+    await render(page, css, body);
+    await check(page);
+  });
+}
 
-    test(`${title} (documented workaround)`, async ({ page }) => {
-      await render(page, css, body, workaround);
-      await check(page);
-    });
+for (const [name, css] of Object.entries(builds)) {
+  test(`${name}: a closed dialog popover stays hidden`, async ({ page }) => {
+    await render(page, css, "<dialog popover>hi</dialog>");
+    expect(await style(page, "dialog", "display")).toBe("none");
+  });
+
+  test(`${name}: a list used as a popover is centred`, async ({ page }) => {
+    await render(page, css, "<ul popover><li>hi</li></ul>");
+    await page.locator("ul").evaluate(show);
+    expect(await offCentre(page, "ul")).toBeLessThanOrEqual(1);
+    expect(await style(page, "ul", "margin-top")).not.toBe("16px");
   });
 }

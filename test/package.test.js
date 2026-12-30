@@ -16,8 +16,8 @@ const pkg = JSON.parse(read("package.json"));
 const limits = {
   "dist/index.css": 1100,
   "dist/index.min.css": 1000,
-  "dist/mini.css": 350,
-  "dist/mini.min.css": 300,
+  "dist/mini.css": 400,
+  "dist/mini.min.css": 350,
 };
 
 for (const [file, limit] of Object.entries(limits)) {
@@ -84,7 +84,7 @@ test("the reference quotes every rule in the source, and nothing else", () => {
   const source = fs
     .readdirSync(dir)
     .flatMap((file) => rulesOf(read(`src/components/${file}`)));
-  // Known issues, the last section, quotes workarounds rather than rules.
+  // The last section, on 3.0.1 bugs, quotes workarounds rather than rules.
   const [reference] = read("docs/reference/index.md").split('<section id="known-issues"');
   const quoted = [...reference.matchAll(/```css\n([\s\S]*?)```/g)].flatMap((match) =>
     rulesOf(match[1])

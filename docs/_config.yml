@@ -21,10 +21,13 @@ exclude:
   - README.md
 
 # Current release (package.json, npm, jsDelivr, and these docs)
-reseter_version: "3.0.1"
-reseter_published_version: "3.0.1"
-reseter_cdn: "https://cdn.jsdelivr.net/npm/reseter.css@3.0.1"
-reseter_cdn_mini: "https://cdn.jsdelivr.net/npm/reseter.css@3.0.1/dist/mini.min.css"
+reseter_version: "3.1.0"
+reseter_published_version: "3.1.0"
+reseter_cdn: "https://cdn.jsdelivr.net/npm/reseter.css@3.1.0"
+reseter_cdn_mini: "https://cdn.jsdelivr.net/npm/reseter.css@3.1.0/dist/mini.min.css"
+# What this site itself loads: the newest published 3.x, so the pages keep their
+# styles while the version above is not on npm yet.
+reseter_cdn_live: "https://cdn.jsdelivr.net/npm/reseter.css@3"
 repo: "https://github.com/ikrishg/reseter.css"
 npm: "https://www.npmjs.com/package/reseter.css"
 changelog: "https://github.com/ikrishg/reseter.css/blob/main/CHANGELOG.md"

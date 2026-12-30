@@ -1,4 +1,4 @@
-:where(dialog):not([open]) {
+:where(dialog):not([open]):not(:where(:popover-open)) {
   display: none;
 }
 
